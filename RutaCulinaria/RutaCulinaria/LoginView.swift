@@ -19,23 +19,22 @@ struct LoginView: View {
             Spacer()
             // Image("rocoto-relleno")
             // Image("rocoto-relleno").resizable()
+            Text("Bienvenido a Ruta Culinaria").font(.title).foregroundColor(Color.cyan).bold()
             Image("rocoto-relleno").resizable().scaledToFit().frame(width: 180, height: 250).clipShape(Circle())
             
-            Text("Bienvenido a Ruta Culinaria").font(.title).foregroundColor(Color.cyan).bold()
-            
-            TextField("Usuario", text:$user).textFieldStyle(RoundedBorderTextFieldStyle()).padding(10).frame(width: 250, height: 50)
-            SecureField("Contraseña", text:$password).textFieldStyle(RoundedBorderTextFieldStyle()).padding(10).frame(width: 250, height: 50)
+            TextField("Usuario", text:$user).textFieldStyle(RoundedBorderTextFieldStyle()).padding().frame(width: 250, height: 50)
+            SecureField("Contraseña", text:$password).textFieldStyle(RoundedBorderTextFieldStyle()).padding().frame(width: 250, height: 50)
             
             Button("Ingresar"){
                 // print("Se presionó el botón")
                 if user == "Admin" && password == "1234"{
                     message = "Bienvenido \(user)!"
                 } else {
-                    message = "Credenciales incorrectas"
+                    message = "Credenciales incorrectas..."
                 }
-            }.padding(10).background(Color.green).cornerRadius(10).foregroundColor(Color.white).bold()
+            }.padding(10).background(Color.cyan).cornerRadius(10).foregroundColor(Color.white).bold()
             
-            Text(message)
+            Text(message).padding(.top, 40)
             
             Spacer()
         }
