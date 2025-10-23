@@ -12,6 +12,7 @@ struct RutaCulinariaApp: App {
     var body: some Scene {
         WindowGroup {
             LoginView()
+            // ContentView()
         }
     }
 }

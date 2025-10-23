@@ -10,15 +10,26 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("Encabezado")
+            
+            HStack {
+                Text("Izquierda")
+                // Spacer() // -> hace que Izquierda y Derecha estén en los bordes, crea un espacio entre ambos
+                Text("Derecha")
+            }
+
+            ZStack {
+                Text("Superposición")
+                Image("food").resizable().scaledToFill()
+                Color.yellow
+            }
+            
         }
-        .padding()
+
     }
 }
 
-#Preview {
-    ContentView()
-}
+
+ #Preview {
+ ContentView()
+ }
