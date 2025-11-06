@@ -6,3 +6,15 @@
 //
 
 import Foundation
+
+class Contador:ObservableObject {
+    @Published var contador = 0;
+    
+    func incrementar(){
+        contador += 1;
+    }
+    
+    func decrementar(){
+        contador -= 1;
+    }
+}
