@@ -9,9 +9,10 @@ import SwiftUI
 
 struct LoginView: View {
     
-    @State private var user = ""
-    @State private var password = ""
-    @State private var message = ""
+    @EnvironmentObject var appState:AppState;
+    @State private var user = "";
+    @State private var password = "";
+    @State private var message = "";
 
     var body: some View {
         // sirve para que todo lo que coloque dentro se va a alinear de manera vertical, HStack es para vertical
@@ -26,17 +27,25 @@ struct LoginView: View {
             SecureField("Contraseña", text:$password).textFieldStyle(RoundedBorderTextFieldStyle()).padding().frame(width: 250, height: 50)
             
             Button("Ingresar"){
+                validarLogin()
                 // print("Se presionó el botón")
-                if user == "Admin" && password == "1234"{
-                    message = "Bienvenido \(user)!"
-                } else {
-                    message = "Credenciales incorrectas..."
-                }
+                /*
+
+                */
             }.padding(10).background(Color.cyan).cornerRadius(10).foregroundColor(Color.white).bold()
             
             Text(message).padding(.top, 40)
             
             Spacer()
+        }
+    }
+    
+    func validarLogin() {
+        if user == "Admin" && password == "1234"{
+            appState.isLoggedIn = true
+            message = "Bienvenido \(user)!"
+        } else {
+            message = "Credenciales incorrectas..."
         }
     }
 }

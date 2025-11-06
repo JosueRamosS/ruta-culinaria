@@ -9,10 +9,21 @@ import SwiftUI
 
 @main
 struct RutaCulinariaApp: App {
+    @StateObject var appState = AppState()
     var body: some Scene {
+        /*
+        WindowGroup{
+            if (!appState.isLoggedIn) {
+                HomeView()
+            } else {
+                LoginView()
+            }
+        }
+         */
+        
         WindowGroup {
-            LoginView()
-            // ContentView()
+            //LoginView()
+            ContentView().environmentObject(appState)
         }
     }
 }
